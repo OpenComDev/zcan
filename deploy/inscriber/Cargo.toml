@@ -1,0 +1,32 @@
+[package]
+name = "zcan-inscriber"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.91"
+license = "AGPL-3.0-only"
+description = "Writes Zcan launch inscriptions to Zcash, paid for by a post-quantum (Bonsai) key"
+publish = false
+
+[dependencies]
+anyhow = "1"
+getrandom = { version = "0.4", features = ["sys_rng"] }
+bls12_381 = "0.9"
+hex = "0.4"
+jubjub = "0.11"
+orchard = { version = "0.17", features = ["circuit"] }
+rand_core = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+transparent = { package = "zcash_transparent", version = "0.13.1", features = ["transparent-inputs", "pq-signing", "pq-verification"] }
+sapling = { package = "sapling-crypto", version = "0.10", features = ["circuit"] }
+ureq = { version = "3", features = ["json"] }
+zcash_address = "0.15.1"
+zcash_keys = { version = "0.18.1", features = ["orchard"] }
+zcash_primitives = { version = "0.32.1", features = ["transparent-inputs", "circuits"] }
+zcash_protocol = "0.12.1"
+zcash_script = "0.7.1"
+zip32 = "0.3"
+
+[profile.release]
+strip = true

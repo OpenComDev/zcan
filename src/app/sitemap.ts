@@ -23,6 +23,7 @@ const PAGES = [
   "/guides",
   ...GUIDES.map((g) => `/guides/${g.slug}`),
   "/refer",
+  "/launch",
   "/send",
   "/pay",
   "/markets",

@@ -30,6 +30,18 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
 
+  inscriber:
+    name: Zcash inscriber (Rust)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: deploy/inscriber
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --release --locked
+
   e2e:
     name: Build and end-to-end tests
     needs: checks

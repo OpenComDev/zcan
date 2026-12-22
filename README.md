@@ -33,6 +33,7 @@
   <a href="https://www.zcan.dev">Website</a> ·
   <a href="#features">Features</a> ·
   <a href="#how-a-swap-works">How it works</a> ·
+  <a href="#zcan-launch">Zcan Launch</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#deploy-your-own">Deploy</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
@@ -99,6 +100,15 @@ Most crypto and privacy apps ask you to trust them. Zcan is built so you don't h
   <tr>
     <td colspan="2"><img src=".github/assets/transparency.jpg" alt="Transparency page"></td>
   </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>⟁ Zcan Launch <sub>· preview</sub></h3>
+      Turn a picture into a coin on Solana through Raydium, with its artwork inscribed on Zcash and signed with a post-quantum key. <a href="#zcan-launch">How it works ↓</a>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src=".github/assets/launch.jpg" alt="Zcan Launch screen with the pixel art maker"></td>
+  </tr>
 </table>
 
 **Also inside:** payment request links, order tracking, a ⌘K command palette, a Manifest V3 browser extension (clean links on copy, clipboard address guard), installable PWA, guides and docs, and full translations in English, Spanish, Portuguese, Turkish, Russian and Chinese.
@@ -154,6 +164,48 @@ behind a proxy token, with prompt logging off. One command deploys it. See
 `src/lib/ai-model.ts` keeps the site honest automatically: an outside AI provider is always named, and the
 "own model" wording only appears when the endpoint really is self-hosted.
 
+## Zcan Launch
+
+**Launch on Solana. Inscribe on Zcash.** A creator picks a picture, a name and a ticker, and signs one Solana
+transaction. The coin trades on Raydium, and its artwork is written permanently to the Zcash blockchain.
+
+```mermaid
+flowchart LR
+  A["Picture<br/>32×32, 8 colours"] --> B["512-byte inscription<br/>art + name + ticker + mint"]
+  B --> C["Fingerprint<br/>SHA-256"]
+  C --> D["Solana<br/>coin launched on Raydium,<br/>fingerprint in the same transaction"]
+  D -- "inscription fee +<br/>1% of trades" --> T["Zcan treasury"]
+  D -- "checked by the site" --> E["Inscriber<br/>deploy/inscriber"]
+  E -- "post-quantum signature" --> F["Zcash<br/>inscription"]
+  F -. "names the coin" .-> D
+```
+
+| | |
+| --- | --- |
+| **Coin** | 1,000,000,000 supply on [Raydium LaunchLab](https://docs.raydium.io/)'s bonding curve. Nothing is set aside for Zcan or the creator. |
+| **Liquidity** | At 85 SOL raised, the coin moves to a Raydium pool and its liquidity is locked for good. |
+| **Trading fee** | 1.75% on the curve: 1% Zcan, 0.5% creator, 0.25% Raydium. |
+| **Inscription fee** | 0.003 SOL, plus about 0.0155 SOL that Solana itself charges for a new coin. |
+| **Treasury (Solana)** | [`557WgW4e2CNXY1We5YKKVgytXD7eE9PUY598xqHMQZeY`](https://solscan.io/account/557WgW4e2CNXY1We5YKKVgytXD7eE9PUY598xqHMQZeY) |
+| **Zcash signature** | Bonsai, the post-quantum scheme added by Zcash's NU8 upgrade ([ZIP 273](https://zips.z.cash/zip-0273), [ZIP 274](https://zips.z.cash/zip-0274)). |
+
+**Why it can be checked.** The inscription contains the coin's Solana address, and the coin's launch transaction
+contains the inscription's fingerprint. Each names the other, so neither can be swapped later.
+
+**What to know first**
+
+- It's public, not private: the coin, the creator's wallet and every trade are visible on Solana, and the artwork can't be deleted.
+- Most new coins lose all their value. Coins launched here aren't backed by ZEC, issued by Zcash or endorsed by Zcan.
+- Bonsai signatures are new, and ZIP 274 is a draft without an independent review. They protect the inscription, not the coin or anyone's Solana wallet.
+- **Status: built and tested, not switched on yet.** The Raydium transactions were simulated against Solana mainnet, and the inscriber was tested against a stand-in Zcash node. No real launch or inscription has been made yet.
+
+The full design, file format and setup steps are in [`docs/launch.md`](docs/launch.md). The service that writes to
+Zcash is in [`deploy/inscriber`](deploy/inscriber/README.md).
+
+> [!WARNING]
+> Running your own copy? The fees and treasury wallet in [`src/lib/launch/fees.json`](src/lib/launch/fees.json) are Zcan's.
+> Change them, and `LAUNCH_SITE` in `src/lib/launch/store.ts`, before you switch Launch on.
+
 ## Quick start
 
 ```bash
@@ -180,7 +232,8 @@ Everything is optional; [`.env.example`](.env.example) explains each variable. T
 | `AI_API_KEY` · `AI_BASE_URL` · `AI_MODEL` | The privacy agents. |
 | `TAVILY_API_KEY` | Live web search for the agents. |
 | `NEXT_PUBLIC_REOWN_PROJECT_ID` | "Pay with wallet" (WalletConnect) on order pages. |
-| `KV_REST_API_URL` · `KV_REST_API_TOKEN` | Upstash Redis: shared rate limits, crash reports, opt-in training data. |
+| `KV_REST_API_URL` · `KV_REST_API_TOKEN` | Upstash Redis: shared rate limits, crash reports, opt-in training data, launches. |
+| `NEXT_PUBLIC_LAUNCH_PLATFORM` · `INSCRIBER_TOKEN` · `SOLANA_RPC_URL` | Zcan Launch. See [`docs/launch.md`](docs/launch.md). |
 
 > [!IMPORTANT]
 > The AGPL-3.0 requires you to share your source code if you run a modified version as a public service.
@@ -195,6 +248,7 @@ Everything is optional; [`.env.example`](.env.example) explains each variable. T
 | Live data | Coinbase WebSocket ticks, CoinGecko history, 1Click token list |
 | Agents | Any OpenAI-compatible model (vLLM on Modal by default), Tavily search, streamed NDJSON |
 | Wallets | Reown AppKit (EVM via wagmi, Solana) |
+| Launch | Raydium LaunchLab on Solana; a Rust service that writes post-quantum-signed inscriptions to Zcash |
 | Storage | Upstash Redis (optional); everything personal stays in the browser's local storage |
 | Quality | Vitest unit tests, Playwright end-to-end tests, CI on every push, a Content Security Policy |
 
@@ -206,6 +260,7 @@ src/
   i18n/              All user-facing text, in 6 languages
   lib/               1Click and ChangeNOW clients, rate limits, link and photo cleaners, AI model wiring
 deploy/model/        Zcan's own model on Modal (vLLM)
+deploy/inscriber/    Writes Zcan Launch inscriptions to Zcash (Rust)
 extension/           Browser extension (Manifest V3)
 tests/               Unit (Vitest) and end-to-end (Playwright) tests
 ```
@@ -228,6 +283,8 @@ GitHub Actions runs all of these on every push and pull request.
 - [x] Backup swap route
 - [x] Browser extension
 - [x] Signed agent plans (security review ZS-10)
+- [x] Zcan Launch: coins on Solana, artwork on Zcash (preview)
+- [ ] Zcan Launch switched on, after a testnet run
 - [ ] Shielded (`u1…`) payouts on more routes
 - [ ] Self-hosted web search for the agents (SearXNG), so searches stay in-house too
 - [ ] Fine-tuned Zcan model trained on opt-in, anonymized agent runs

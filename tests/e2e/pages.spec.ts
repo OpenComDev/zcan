@@ -31,6 +31,7 @@ const ROUTES = [
   "/docs",
   "/security",
   "/refer",
+  "/launch",
   "/transparency",
   "/support",
   "/legal/website/privacy-policy",

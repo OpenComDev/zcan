@@ -1,0 +1,8 @@
+{
+  "treasury": "557WgW4e2CNXY1We5YKKVgytXD7eE9PUY598xqHMQZeY",
+  "zcanTradeFeeBps": 100,
+  "creatorTradeFeeBps": 50,
+  "raydiumTradeFeeBps": 25,
+  "zcanLockedLiquidityBps": 10000,
+  "inscriptionFeeLamports": 3000000
+}

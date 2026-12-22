@@ -5,6 +5,16 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **Zcan Launch (preview, not switched on):** launch a coin on Solana through Raydium, with its artwork inscribed on
+  Zcash and signed with a post-quantum key. Includes a public proof page for each coin and `deploy/inscriber`, the Rust
+  service that writes to Zcash. See [docs/launch.md](docs/launch.md).
+
+### Security
+
+- Next.js 16.4.6, which fixes known security advisories in 16.4.1.
+
 ## [0.1.1] - 2026-11-04
 
 ### Security

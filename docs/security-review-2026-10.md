@@ -21,6 +21,8 @@
 | Other API routes | `src/app/api/{chart,health,network}` |
 | Platform | `next.config.ts` headers, `NEXT_PUBLIC_*` variables, `server-only` boundaries, dependencies |
 
+**Added later and not covered:** Zcan Launch (`src/lib/launch`, `src/app/api/launch`, `deploy/inscriber`), December 2026.
+
 **Out of scope:** NEAR Intents / 1Click itself, the market makers, Reown/WalletConnect infrastructure,
 Vercel, the Upstash store, the LLM and search providers, and users' wallets.
 
