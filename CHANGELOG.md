@@ -14,6 +14,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ### Security
 
 - Next.js 16.4.6, which fixes known security advisories in 16.4.1.
+- Updated vulnerable indirect dependencies (vite, cross-spawn, axios, ws, es-toolkit, follow-redirects, semver, uuid and
+  minimatch) to fixed versions.
 
 ## [0.1.1] - 2026-11-04
 
