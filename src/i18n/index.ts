@@ -27,10 +27,11 @@ import { meta } from "./meta";
 import { guides } from "./guides";
 import { share } from "./share";
 import { refer } from "./refer";
+import { launch } from "./launch";
 
 export type Dict = Record<string, Record<string, string> | undefined>;
 
-const NAMESPACES: Record<string, Messages> = { common, shell, swap, order, send, history, pay, markets, network, status, tools, agents, help, learn, misc, tools2, docs, landing, onboarding, prefs, recurring, perf, trust, agentkit, meta, guides, share, refer };
+const NAMESPACES: Record<string, Messages> = { common, shell, swap, order, send, history, pay, markets, network, status, tools, agents, help, learn, misc, tools2, docs, landing, onboarding, prefs, recurring, perf, trust, agentkit, meta, guides, share, refer, launch };
 
 export const DICTS = Object.fromEntries(
   (["en", "es", "pt", "tr", "ru", "zh"] as LocaleCode[]).map((l) => [l, Object.fromEntries(Object.entries(NAMESPACES).map(([ns, m]) => [ns, m[l]]))]),

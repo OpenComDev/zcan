@@ -69,6 +69,9 @@ export const meta = {
     "guides.desc": "Short answers to common privacy questions — remove photo location, strip link trackers, check leaked passwords, buy ZEC privately — each with a tool that does it.",
     "refer.title": "Refer a friend",
     "refer.desc": "Share Zcan and earn part of the swap fee, paid on-chain to your NEAR account. Friends pay less. No accounts, no tracking.",
+    "launch.title": "Launch a coin",
+    "launch.desc": "Launch a coin on Solana through Raydium, with its artwork inscribed on Zcash and signed with a post-quantum key.",
+    "launchProof.title": "Coin proof",
   },
   es: {
     "site.title": "Zcan – Menos expuesto. Más en control.",
@@ -133,6 +136,9 @@ export const meta = {
     "guides.desc": "Respuestas cortas a dudas comunes de privacidad —quitar la ubicación de fotos, limpiar enlaces, revisar contraseñas filtradas, comprar ZEC en privado— con la herramienta que lo hace.",
     "refer.title": "Invita a un amigo",
     "refer.desc": "Comparte Zcan y gana parte de la comisión de intercambio, pagada en la cadena a tu cuenta de NEAR. Tus amigos pagan menos. Sin cuentas ni rastreo.",
+    "launch.title": "Lanzar una moneda",
+    "launch.desc": "Lanza una moneda en Solana con Raydium, con su arte inscrito en Zcash y firmado con una clave poscuántica.",
+    "launchProof.title": "Prueba de la moneda",
   },
   pt: {
     "site.title": "Zcan – Menos exposto. Mais no controle.",
@@ -197,6 +203,9 @@ export const meta = {
     "guides.desc": "Respostas curtas a dúvidas comuns de privacidade — tirar a localização de fotos, limpar links, checar senhas vazadas, comprar ZEC com privacidade — com a ferramenta que faz isso.",
     "refer.title": "Indique um amigo",
     "refer.desc": "Compartilhe o Zcan e ganhe parte da taxa de troca, paga on-chain na sua conta NEAR. Seus amigos pagam menos. Sem contas, sem rastreamento.",
+    "launch.title": "Lançar uma moeda",
+    "launch.desc": "Lance uma moeda na Solana pela Raydium, com a arte inscrita na Zcash e assinada com uma chave pós-quântica.",
+    "launchProof.title": "Prova da moeda",
   },
   tr: {
     "site.title": "Zcan – Daha az açıkta. Daha çok kontrolde.",
@@ -261,6 +270,9 @@ export const meta = {
     "guides.desc": "Sık sorulan gizlilik sorularına kısa yanıtlar — fotoğraftan konumu silmek, bağlantıları temizlemek, sızan şifreleri kontrol etmek, ZEC’i gizlice almak — ve bunu yapan araç.",
     "refer.title": "Arkadaşını davet et",
     "refer.desc": "Zcan’i paylaş, takas ücretinin bir kısmını NEAR hesabına zincir üzerinde kazan. Arkadaşların daha az öder. Hesap yok, izleme yok.",
+    "launch.title": "Coin başlat",
+    "launch.desc": "Raydium üzerinden Solana’da bir coin başlat; resmi Zcash’e işlensin ve kuantum sonrası bir anahtarla imzalansın.",
+    "launchProof.title": "Coin kanıtı",
   },
   ru: {
     "site.title": "Zcan – Меньше на виду. Больше контроля.",
@@ -325,6 +337,9 @@ export const meta = {
     "guides.desc": "Короткие ответы на частые вопросы о приватности — убрать геолокацию из фото, очистить ссылки, проверить утёкшие пароли, купить ZEC приватно — и инструмент, который это делает.",
     "refer.title": "Пригласить друга",
     "refer.desc": "Делитесь Zcan и получайте часть комиссии за обмен на свой аккаунт NEAR в блокчейне. Друзья платят меньше. Без аккаунтов и слежки.",
+    "launch.title": "Запустить монету",
+    "launch.desc": "Запустите монету в Solana через Raydium, а изображение запишите в Zcash с постквантовой подписью.",
+    "launchProof.title": "Доказательство монеты",
   },
   zh: {
     "site.title": "Zcan——更少暴露，更多掌控",
@@ -389,5 +404,8 @@ export const meta = {
     "guides.desc": "常见隐私问题的简短解答——删除照片位置、清理链接追踪、检查泄露的密码、私密购买 ZEC——每个都附带能完成它的工具。",
     "refer.title": "推荐朋友",
     "refer.desc": "分享 Zcan，在链上把部分兑换费用赚到你的 NEAR 账户。朋友少付费用。无需账户，没有追踪。",
+    "launch.title": "发行代币",
+    "launch.desc": "通过 Raydium 在 Solana 发行代币，图像铭刻在 Zcash 上，并用后量子密钥签名。",
+    "launchProof.title": "代币证明",
   },
 } satisfies Messages;

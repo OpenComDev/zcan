@@ -136,6 +136,8 @@ export const shell = {
     "action.refer": "Refer a friend",
     "actionHint.refer": "Friends pay less, you earn on-chain",
     "crumb.refer": "Refer a friend",
+    "nav.launch": "Launch",
+    "hint.launch": "Coin on Solana, art on Zcash",
     "source": "Source code",
   },
   es: {
@@ -272,6 +274,8 @@ export const shell = {
     "action.refer": "Invita a un amigo",
     "actionHint.refer": "Tus amigos pagan menos y tú ganas en la cadena",
     "crumb.refer": "Invita a un amigo",
+    "nav.launch": "Lanzar",
+    "hint.launch": "Moneda en Solana, arte en Zcash",
     "source": "Código fuente",
   },
   pt: {
@@ -408,6 +412,8 @@ export const shell = {
     "action.refer": "Indique um amigo",
     "actionHint.refer": "Seus amigos pagam menos e você ganha on-chain",
     "crumb.refer": "Indique um amigo",
+    "nav.launch": "Lançar",
+    "hint.launch": "Moeda na Solana, arte na Zcash",
     "source": "Código-fonte",
   },
   tr: {
@@ -544,6 +550,8 @@ export const shell = {
     "action.refer": "Arkadaşını davet et",
     "actionHint.refer": "Arkadaşların daha az öder, sen zincir üzerinde kazanırsın",
     "crumb.refer": "Arkadaşını davet et",
+    "nav.launch": "Başlat",
+    "hint.launch": "Coin Solana’da, resim Zcash’te",
     "source": "Kaynak kodu",
   },
   ru: {
@@ -680,6 +688,8 @@ export const shell = {
     "action.refer": "Пригласить друга",
     "actionHint.refer": "Друзья платят меньше, вы зарабатываете в блокчейне",
     "crumb.refer": "Пригласить друга",
+    "nav.launch": "Запуск",
+    "hint.launch": "Монета в Solana, арт в Zcash",
     "source": "Исходный код",
   },
   zh: {
@@ -815,6 +825,8 @@ export const shell = {
     "action.refer": "推荐朋友",
     "actionHint.refer": "朋友少付费用，你在链上赚取收益",
     "crumb.refer": "推荐朋友",
+    "nav.launch": "发行",
+    "hint.launch": "代币在 Solana，图像在 Zcash",
     "source": "源代码",
   },
 } satisfies Messages;
