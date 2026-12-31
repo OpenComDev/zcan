@@ -20,9 +20,10 @@
     "@solana/spl-token": "^0.4.15",
     "@solana/web3.js": "^1.98.4",
     "@tanstack/react-query": "^5.104.2",
+    "bs58": "6.0.0",
     "jszip": "^3.10.2",
     "lucide-react": "^1.55.0",
-    "next": "16.4.1",
+    "next": "16.4.6",
     "openai": "^7.32.0",
     "pdf-lib": "^1.17.1",
     "qrcode.react": "^4.2.0",
@@ -43,10 +44,25 @@
     "@types/react-dom": "^19",
     "esbuild": "0.28.2",
     "eslint": "^9",
-    "eslint-config-next": "16.4.1",
+    "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
     "typescript": "^5",
+    "vite": "8.3.8",
     "vitest": "5.0.5"
   },
-  "packageManager": "pnpm@9.15.9"
+  "packageManager": "pnpm@9.15.9",
+  "pnpm": {
+    "overrides": {
+      "axios": "1.22.0",
+      "cross-spawn": "7.1.2",
+      "es-toolkit": "1.53.2",
+      "follow-redirects": "1.16.3",
+      "minimatch@10": "11.0.12",
+      "semver@6": "6.3.2",
+      "semver@7": "7.8.6",
+      "uuid@8": "11.1.1",
+      "ws@7": "7.5.15",
+      "ws@8": "8.23.2"
+    }
+  }
 }

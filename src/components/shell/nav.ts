@@ -20,6 +20,7 @@ import {
   QrCode,
   Radar,
   Repeat,
+  Rocket,
   ScanSearch,
   ScrollText,
   ShieldCheck,
@@ -40,6 +41,7 @@ export const NAV: NavItem[] = [
   { id: "swap", href: "/", label: "Swap", icon: ArrowLeftRight, hint: "Any coin ↔ ZEC", group: "Move", tab: true },
   { id: "send", href: "/send", label: "Send", icon: Shuffle, hint: "Private multi-recipient send", group: "Move", tab: true },
   { id: "pay", href: "/pay", label: "Request", icon: QrCode, hint: "Payment request link", group: "Move" },
+  { id: "launch", href: "/launch", label: "Launch", icon: Rocket, hint: "Coin on Solana, art on Zcash", group: "Move" },
   { id: "history", href: "/history", label: "History", icon: History, hint: "Your swaps, on this device", group: "Move" },
   { id: "track", href: "/track", label: "Track", icon: Radar, hint: "Find an order", group: "Move" },
   { id: "markets", href: "/markets", label: "Markets", icon: BarChart3, hint: "Live rates & alerts", group: "Watch", tab: true },
@@ -121,7 +123,7 @@ export function crumbs(pathname: string, t?: Translate): string[] {
     else if (first === "learn") out.push(tr(t, `learn.${second}.title`, second.replace(/-/g, " ")));
     else if (first === "guides") out.push(tr(t, `guides.${second}.q`, second.replace(/-/g, " ")));
     else if (first === "send") out.push(`${tr(t, "shell.crumb.batch", "Batch")} ${second.slice(0, 6)}`);
-    else if (first === "order") {
+    else if (first === "order" || first === "launch") {
       const id = decodeURIComponent(second);
       out.push(id.length > 14 ? `${id.slice(0, 6)}…${id.slice(-4)}` : id);
     } else out.push(second);
