@@ -7,6 +7,7 @@ import { AI_HOST, AI_MODEL_NAME, AI_RECIPIENT_POLICY, AI_SELF_HOSTED } from "@/l
 import { analyticsProvider } from "@/lib/analytics-events";
 import { T } from "@/lib/i18n";
 import { pageMeta } from "@/lib/page-meta";
+import { LAUNCH_ON } from "@/lib/launch/config";
 import { SOURCE_URL } from "@/lib/source";
 
 export function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
@@ -51,6 +52,8 @@ const FEATURES: { id: string; name: string; href: string; tags: Tag[]; to?: stri
   { id: "training", name: "trust.tr.f.training.name", href: "/agents", tags: ["optin", "server"], to: "trust.tr.f.training.to" },
   // src/lib/referral-store.ts (browser) → /api/quote appFees (src/lib/referral.ts)
   { id: "referral", name: "trust.tr.f.referral.name", href: "/refer", tags: ["local", "server"], to: "trust.tr.f.referral.to" },
+  // src/components/launch/* → /api/launch/* → src/lib/launch/store.ts. Only listed when launching is switched on.
+  ...(LAUNCH_ON ? [{ id: "launch", name: "shell.nav.launch", href: "/launch", tags: ["server", "direct"] as Tag[], to: "trust.tr.f.launch.to" }] : []),
   // The zcan-locale cookie (src/lib/i18n.tsx rememberLocale), read by next.config.ts redirects.
   { id: "language", name: "shell.settings.language", href: "/transparency", tags: ["local"], to: "trust.tr.f.language.to" },
   // src/lib/error-report.ts → /api/errors → src/lib/error-store.ts (switch: Settings → Privacy)
@@ -107,6 +110,8 @@ const PARTIES: Party[] = [
     getsKey: "trust.party.publicnode.gets",
     site: "https://www.publicnode.com/",
   },
+  // Reads finished launches from Solana (SOLANA_RPC_URL, or the Solana Foundation's public endpoint).
+  ...(LAUNCH_ON ? [{ id: "solana", name: "Solana RPC", forKey: "trust.party.solana.for", getsKey: "trust.party.solana.gets", site: "https://solana.com/" }] : []),
   { id: "mempool", name: "mempool.space", forKey: "trust.party.mempool.for", getsKey: "trust.party.mempool.gets", site: "https://mempool.space/" },
   {
     id: "jsdelivr",
